@@ -286,7 +286,21 @@
   </section>
 
   <section class="card">
-    <h2 class="sec-title">💳 상담료 입금 안내</h2>
+    <h2 class="sec-title">💳 상담 요금 &amp; 입금 안내</h2>
+    <div style="display:grid; grid-template-columns:repeat(3, 1fr); gap:8px; margin-bottom:12px;">
+      <div class="menu-item" style="text-align:center; padding:11px 8px;">
+        <div style="font-size:12px; color:var(--muted);">카드 한 장 · Yes or No</div>
+        <div style="font-size:15px; font-weight:700; margin-top:3px;">질문당 5,000원</div>
+      </div>
+      <div class="menu-item" style="text-align:center; padding:11px 8px;">
+        <div style="font-size:12px; color:var(--muted);">집중 리딩</div>
+        <div style="font-size:15px; font-weight:700; margin-top:3px;">30분 20,000원</div>
+      </div>
+      <div class="menu-item" style="text-align:center; padding:11px 8px;">
+        <div style="font-size:12px; color:var(--muted);">심층 리딩</div>
+        <div style="font-size:15px; font-weight:700; margin-top:3px;">1시간 40,000원</div>
+      </div>
+    </div>
     <div class="menu-item" style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap;">
       <div>
         <div style="font-size:12.5px; color:var(--muted); margin-bottom:2px;">카카오뱅크 · 예금주 박나영</div>
@@ -330,14 +344,23 @@
           </select>
         </label>
         <label class="field">
-          양력 / 음력
-          <select name="calendar" id="fCal">
-            <option value="양력">양력</option>
-            <option value="음력 (평달)">음력 (평달)</option>
-            <option value="음력 (윤달)">음력 (윤달)</option>
+          상담 시간 / 요금 *
+          <select name="plan" id="fPlan">
+            <option value="질문당 5,000원 (카드 한 장 Yes or No)">질문당 5,000원 (카드 한 장 Yes or No)</option>
+            <option value="30분 20,000원" selected>30분 20,000원</option>
+            <option value="1시간 40,000원">1시간 40,000원</option>
           </select>
         </label>
       </div>
+
+      <label class="field">
+        양력 / 음력
+        <select name="calendar" id="fCal">
+          <option value="양력">양력</option>
+          <option value="음력 (평달)">음력 (평달)</option>
+          <option value="음력 (윤달)">음력 (윤달)</option>
+        </select>
+      </label>
 
       <div class="row-2">
         <label class="field">
@@ -411,12 +434,13 @@
     const name = document.getElementById('fName').value || '-';
     const contact = document.getElementById('fContact').value || '-';
     const cat = document.getElementById('fCat').value;
+    const plan = document.getElementById('fPlan').value;
     const cal = document.getElementById('fCal').value;
     const birth = document.getElementById('fBirth').value || '미입력';
     const time = unknownEl.checked ? '모름' : (timeEl.value || '미입력');
     const note = document.getElementById('fNote').value || '-';
 
-    const text = `[Ry tarot 상담 접수]\n• 닉네임: ${name}\n• 연락처/인스타: ${contact}\n• 분야: ${cat}\n• 생년월일시: ${cal} ${birth} ${time}\n• 내용: ${note}`;
+    const text = `[Ry tarot 상담 접수]\n• 입금자명: ${name}\n• 연락처/인스타: ${contact}\n• 분야: ${cat}\n• 요금: ${plan}\n• 생년월일시: ${cal} ${birth} ${time}\n• 내용: ${note}`;
     try {
       await navigator.clipboard.writeText(text);
       statusEl.textContent = '접수 내용을 복사했어요! 인스타 DM에 그대로 붙여 넣으시면 돼요.';
