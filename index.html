@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>Ry tarot — 동양타로 · 서양타로 · 펫타로 · 속마음 상담</title>
+<meta name="description" content="Ry tarot — 구름 너머 진심을 읽는 타로. 동양타로·서양타로·펫타로·속마음 전문, 가벼운 사주 참고 상담 접수." />
+<style>
+  :root {
+    --bg: #f6f7fb;
+    --bg-grad: radial-gradient(circle at 18% 12%, #ffffff 0%, #eef1f8 48%, #e4e8f3 100%);
+    --card: rgba(255, 255, 255, 0.84);
+    --card-solid: #ffffff;
+    --ink: #222638;
+    --muted: #6c738d;
+    --line: rgba(155, 166, 198, 0.28);
+    --silver: #8a94b8;
+    --accent: #55618b;
+    --accent-soft: #eceff8;
+    --glow: 0 12px 36px rgba(96, 108, 148, 0.10);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #131622;
+      --bg-grad: radial-gradient(circle at 20% 10%, #23283d 0%, #161926 55%, #0f121b 100%);
+      --card: rgba(28, 32, 48, 0.86);
+      --card-solid: #1e2233;
+      --ink: #f1f3fa;
+      --muted: #a1a9c4;
+      --line: rgba(164, 176, 214, 0.18);
+      --silver: #aeb8dc;
+      --accent: #c5cef0;
+      --accent-soft: rgba(164, 176, 214, 0.14);
+      --glow: 0 12px 36px rgba(0, 0, 0, 0.35);
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: var(--bg-grad);
+    background-attachment: fixed;
+    color: var(--ink);
+    line-height: 1.6;
+    padding: 22px 16px calc(36px + env(safe-area-inset-bottom));
+  }
+  .wrap {
+    max-width: 640px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .hero {
+    background: var(--card);
+    backdrop-filter: blur(14px);
+    border: 1px solid var(--line);
+    border-radius: 24px;
+    padding: 26px 20px 22px;
+    text-align: center;
+    box-shadow: var(--glow);
+  }
+  .avatar {
+    width: 112px;
+    height: 112px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2.5px solid rgba(255, 255, 255, 0.9);
+    box-shadow: 0 6px 22px rgba(105, 117, 160, 0.25);
+    margin-bottom: 12px;
+  }
+  .brand {
+    margin: 0;
+    font-family: 'Bodoni Moda', 'Hahmlet', serif;
+    font-size: 30px;
+    letter-spacing: 0.04em;
+    font-weight: 600;
+  }
+  .tagline {
+    margin: 6px 0 14px;
+    font-size: 13.5px;
+    color: var(--muted);
+  }
+  .pills {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 7px;
+  }
+  .pill {
+    font-size: 12px;
+    font-weight: 600;
+    padding: 5px 11px;
+    border-radius: 999px;
+    background: var(--accent-soft);
+    color: var(--accent);
+    border: 1px solid var(--line);
+  }
+  .pill.main {
+    background: var(--accent);
+    color: #fff;
+    border-color: transparent;
+  }
+  @media (prefers-color-scheme: dark) {
+    .pill.main { color: #131622; }
+  }
+  .card {
+    background: var(--card);
+    backdrop-filter: blur(12px);
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    padding: 20px 18px;
+    box-shadow: var(--glow);
+  }
+  .sec-title {
+    margin: 0 0 12px;
+    font-size: 16px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+  }
+  .menu-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  @media (max-width: 460px) {
+    .menu-grid { grid-template-columns: 1fr; }
+  }
+  .menu-item {
+    background: var(--card-solid);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 13px;
+  }
+  .menu-item h3 {
+    margin: 0 0 4px;
+    font-size: 14.5px;
+  }
+  .menu-item p {
+    margin: 0;
+    font-size: 12.5px;
+    color: var(--muted);
+  }
+  .note-box {
+    margin-top: 12px;
+    padding: 10px 12px;
+    border-radius: 12px;
+    background: var(--accent-soft);
+    font-size: 12.5px;
+    color: var(--muted);
+  }
+  form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .row-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  @media (max-width: 460px) {
+    .row-2 { grid-template-columns: 1fr; }
+  }
+  label.field {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    font-size: 13px;
+    font-weight: 600;
+  }
+  input, select, textarea {
+    width: 100%;
+    padding: 11px 12px;
+    border-radius: 11px;
+    border: 1px solid var(--line);
+    background: var(--card-solid);
+    color: var(--ink);
+    font-family: inherit;
+    font-size: 14px;
+  }
+  textarea { resize: vertical; min-height: 78px; }
+  .check-line {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 12.5px;
+    color: var(--muted);
+    font-weight: 500;
+    margin-top: 2px;
+  }
+  .check-line input { width: auto; }
+  .btn-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-top: 4px;
+  }
+  @media (max-width: 460px) {
+    .btn-row { grid-template-columns: 1fr; }
+  }
+  button.btn {
+    border: none;
+    border-radius: 12px;
+    padding: 13px 14px;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .btn-primary {
+    background: var(--accent);
+    color: #fff;
+  }
+  @media (prefers-color-scheme: dark) {
+    .btn-primary { color: #131622; }
+  }
+  .btn-ghost {
+    background: var(--accent-soft);
+    color: var(--accent);
+    border: 1px solid var(--line) !important;
+  }
+  .status {
+    display: none;
+    padding: 12px 13px;
+    border-radius: 11px;
+    font-size: 13px;
+    background: var(--accent-soft);
+    color: var(--ink);
+    text-align: left;
+    white-space: pre-wrap;
+    user-select: text;
+    -webkit-user-select: text;
+  }
+  .foot {
+    text-align: center;
+    font-size: 12px;
+    color: var(--muted);
+    padding-top: 4px;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <section class="hero">
+    <img class="avatar" src="profile.png" alt="Ry tarot 실버 초승달 구름 프로필" />
+    <h1 class="brand">Ry tarot</h1>
+    <p class="tagline">구름 너머, 그 사람의 진심과 흐름을 차분히 읽어 드립니다</p>
+    <div class="pills">
+      <span class="pill main">💖 속마음 전문</span>
+      <span class="pill">🌙 동양타로</span>
+      <span class="pill">🃏 서양타로</span>
+      <span class="pill">🐾 펫타로</span>
+      <span class="pill">🔮 가벼운 사주 참고</span>
+    </div>
+    <div style="margin-top:14px;">
+      <a href="https://www.instagram.com/ry.tarot/" target="_blank" rel="noopener" style="display:inline-block; text-decoration:none; font-size:13px; font-weight:700; color:var(--accent); background:var(--card-solid); border:1px solid var(--line); padding:8px 16px; border-radius:999px;">📸 인스타 @ry.tarot</a>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2 class="sec-title">✨ 상담 분야 안내</h2>
+    <div class="menu-grid">
+      <div class="menu-item">
+        <h3>💖 속마음 상담 (주종목)</h3>
+        <p>연애·썸·재회·관계 속에서 상대방이 지금 무슨 생각을 하는지 깊게 짚어 드려요.</p>
+      </div>
+      <div class="menu-item">
+        <h3>🌙 동양타로 · 🃏 서양타로</h3>
+        <p>질문과 상황에 맞게 동양·서양 타로 덱을 골라 흐름과 선택지를 함께 봅니다.</p>
+      </div>
+      <div class="menu-item">
+        <h3>🐾 펫타로</h3>
+        <p>우리 강아지·고양이의 지금 기분과 집사에게 하고 싶은 말을 읽어 드려요.</p>
+      </div>
+      <div class="menu-item">
+        <h3>🔮 가벼운 사주 참고</h3>
+        <p>정통 사주 풀이가 아닌, 타로 리딩에 도움이 되는 성향·기운 정도만 가볍게 봅니다.</p>
+      </div>
+    </div>
+    <div class="note-box">
+      아래에 <strong>생년월일시</strong>를 미리 남겨 두시면 상담 전 흐름을 가볍게 살펴보는 데 큰 도움이 됩니다.
+    </div>
+  </section>
+
+  <section class="card">
+    <h2 class="sec-title">💳 상담료 입금 안내</h2>
+    <div class="menu-item" style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap;">
+      <div>
+        <div style="font-size:12.5px; color:var(--muted); margin-bottom:2px;">카카오뱅크 · 예금주 박나영</div>
+        <div id="acctNum" style="font-size:17px; font-weight:700; letter-spacing:0.03em; user-select:text; -webkit-user-select:text;">3333311519202</div>
+      </div>
+      <button type="button" class="btn btn-ghost" id="copyAcctBtn" style="padding:9px 13px; font-size:12.5px;">📋 계좌 복사</button>
+    </div>
+    <div class="status" id="acctStatus" style="margin-top:8px;"></div>
+    <div class="note-box">
+      입금 후 아래 접수 폼에 <strong>입금자명</strong>과 생년월일시를 함께 남겨 주시면 빠르게 확인해 드려요.
+    </div>
+  </section>
+
+  <section class="card">
+    <h2 class="sec-title">📝 상담 사전 정보 &amp; 생년월일시 접수</h2>
+    <form id="tarotForm" action="https://formsubmit.co/nbag1301@gmail.com" method="POST">
+      <input type="hidden" name="_subject" value="[Ry tarot] 새 상담 생년월일시 접수" />
+      <input type="hidden" name="_captcha" value="false" />
+      <input type="hidden" name="_template" value="table" />
+
+      <div class="row-2">
+        <label class="field">
+          성함 / 입금자명 *
+          <input type="text" name="name" id="fName" placeholder="예: 김OO (입금자명)" required />
+        </label>
+        <label class="field">
+          연락받을 인스타 ID / 연락처 *
+          <input type="text" name="contact" id="fContact" placeholder="예: @insta_id 또는 010-..." required />
+        </label>
+      </div>
+
+      <div class="row-2">
+        <label class="field">
+          상담 분야 *
+          <select name="category" id="fCat">
+            <option value="속마음 집중 상담 (주종목)">💖 속마음 집중 상담 (주종목)</option>
+            <option value="동양타로">🌙 동양타로</option>
+            <option value="서양타로">🃏 서양타로</option>
+            <option value="펫타로">🐾 펫타로</option>
+            <option value="타로 + 가벼운 사주 참고">🔮 타로 + 가벼운 사주 참고</option>
+          </select>
+        </label>
+        <label class="field">
+          양력 / 음력
+          <select name="calendar" id="fCal">
+            <option value="양력">양력</option>
+            <option value="음력 (평달)">음력 (평달)</option>
+            <option value="음력 (윤달)">음력 (윤달)</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="row-2">
+        <label class="field">
+          생년월일 (참고용)
+          <input type="date" name="birthdate" id="fBirth" />
+        </label>
+        <div>
+          <label class="field">
+            태어난 시간
+            <input type="time" name="birthtime" id="fTime" />
+          </label>
+          <label class="check-line">
+            <input type="checkbox" id="fUnknownTime" /> 태어난 시간 모름
+          </label>
+        </div>
+      </div>
+
+      <label class="field">
+        궁금한 이야기 / 상대방 정보 (선택)
+        <textarea name="note" id="fNote" placeholder="상대방 생년월일이나 간단한 상황, 펫타로의 경우 반려동물 이름·나이를 적어 주세요."></textarea>
+      </label>
+
+      <label class="check-line" style="padding:10px 12px; border-radius:11px; background:var(--accent-soft); color:var(--ink); font-weight:600;">
+        <input type="checkbox" name="deposit_confirmed" value="입금 완료 확인" id="fPaidCheck" required />
+        위 카카오뱅크 계좌로 입금을 완료했습니다 (필수)
+      </label>
+
+      <div class="btn-row">
+        <button type="button" class="btn btn-ghost" id="copyBtn">📋 내용 복사하기</button>
+        <button type="submit" class="btn btn-primary" id="submitBtn" disabled style="opacity:0.45;">🌙 입금 후 상담 정보 보내기</button>
+      </div>
+      <div class="status" id="statusBox"></div>
+    </form>
+  </section>
+
+  <div class="foot">
+    Ry tarot · <a href="https://www.instagram.com/ry.tarot/" target="_blank" rel="noopener" style="color:var(--accent); text-decoration:none; font-weight:600;">@ry.tarot</a> · 동양타로 · 서양타로 · 펫타로 · 속마음 전문
+  </div>
+</div>
+
+<script>
+  const unknownEl = document.getElementById('fUnknownTime');
+  const timeEl = document.getElementById('fTime');
+  const statusEl = document.getElementById('statusBox');
+  const acctStatusEl = document.getElementById('acctStatus');
+  const paidCheckEl = document.getElementById('fPaidCheck');
+  const submitBtnEl = document.getElementById('submitBtn');
+
+  paidCheckEl.addEventListener('change', () => {
+    submitBtnEl.disabled = !paidCheckEl.checked;
+    submitBtnEl.style.opacity = paidCheckEl.checked ? '1' : '0.45';
+  });
+
+  document.getElementById('copyAcctBtn').addEventListener('click', async () => {
+    const num = '3333311519202';
+    try {
+      await navigator.clipboard.writeText(num);
+      acctStatusEl.textContent = '카카오뱅크 3333311519202 복사 완료!';
+    } catch {
+      acctStatusEl.textContent = '위 계좌번호(3333311519202)를 길게 눌러 복사해 주세요.';
+    }
+    acctStatusEl.style.display = 'block';
+  });
+
+  unknownEl.addEventListener('change', () => {
+    timeEl.disabled = unknownEl.checked;
+    if (unknownEl.checked) timeEl.value = '';
+  });
+
+  document.getElementById('copyBtn').addEventListener('click', async () => {
+    const name = document.getElementById('fName').value || '-';
+    const contact = document.getElementById('fContact').value || '-';
+    const cat = document.getElementById('fCat').value;
+    const cal = document.getElementById('fCal').value;
+    const birth = document.getElementById('fBirth').value || '미입력';
+    const time = unknownEl.checked ? '모름' : (timeEl.value || '미입력');
+    const note = document.getElementById('fNote').value || '-';
+
+    const text = `[Ry tarot 상담 접수]\n• 닉네임: ${name}\n• 연락처/인스타: ${contact}\n• 분야: ${cat}\n• 생년월일시: ${cal} ${birth} ${time}\n• 내용: ${note}`;
+    try {
+      await navigator.clipboard.writeText(text);
+      statusEl.textContent = '접수 내용을 복사했어요! 인스타 DM에 그대로 붙여 넣으시면 돼요.';
+    } catch {
+      statusEl.textContent = text;
+    }
+    statusEl.style.display = 'block';
+  });
+</script>
+</body>
+</html>
